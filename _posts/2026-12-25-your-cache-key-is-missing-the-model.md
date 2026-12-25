@@ -50,7 +50,7 @@ A team that routes harder questions to a stronger model gets the weaker model’
 
 ### RAG: vectors that don’t match the recorded model
 
-With a small embedding model published in two revisions ([`amitrajula/ragskew-demo-embedder`](https://huggingface.co/amitrajula/ragskew-demo-embedder)), Chroma’s SentenceTransformer embedding function kept serving the first revision’s model after the configuration asked for the second. The collection said it used revision B; its vectors came from revision A. On a small test corpus, recall@3 against the correct index dropped from 1.0 to 0.68, so about a third of top-3 results changed. Top-1 accuracy didn’t change on that corpus, so this is a quality and auditability problem more than a wrong-answer one. LlamaIndex’s `IngestionCache` had the same gap with `HuggingFaceEmbedding` revisions.
+With a small embedding model published in two revisions ([`amitrajula/ragskew-demo-embedder`](https://huggingface.co/amitrajula/ragskew-demo-embedder)), Chroma’s SentenceTransformer embedding function kept serving the first revision’s model after the configuration asked for the second. The collection said it used revision B; its vectors came from revision A. Top-1 accuracy didn’t change on that corpus, so this is a quality and auditability problem more than a wrong-answer one. LlamaIndex’s `IngestionCache` had the same gap with `HuggingFaceEmbedding` revisions.
 
 ## Where it showed up
 
@@ -113,8 +113,8 @@ One negative result is worth knowing. In LiteLLM’s semantic cache, switching t
 
 ## Thanks
 
-The fixes are the maintainers’ and reviewers’ work as much as mine. Thanks to Yifan Qiao (ivanium) and snadampal for reviewing, improving and merging the vLLM NIXL fix; to Lumea-art, who wrote LMCache’s final fix, and to Kuntai Du and maobaolong for reviewing it; to liaopinghua for the AIBrix fix; to wangentong50-cmyk and ibrahim-iqbal on LlamaIndex; and to vMaroon and albertoperdomo2 for the vLLM model-identity design. Thanks also to the SGLang, Chroma and Higress reviewers working through the open changes.
+The fixes are the maintainers’ and reviewers’ work as much as mine.
 
 ## About the author
 
-Amit Rajula is an independent researcher studying derived-state freshness: when caches, indexes and transfers serve results that no longer match their source. This work was done independently, on personal time and hardware. The KV-cache findings are described in more detail in the paper “Stale Computation” (PDGC 2026).
+Amit Rajula is an independent researcher studying derived-state freshness: when caches, indexes and transfers serve results that no longer match their source.
