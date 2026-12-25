@@ -1,0 +1,14 @@
+title: Amit Rajula
+description: Independent research on derived-state freshness in caches, indexes and AI serving systems.
+author: Amit Rajula
+url: "https://amit70.github.io"
+baseurl: ""
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+permalink: /:year/:month/:title/
+minima:
+  social_links:
+    - { platform: github, user_url: "https://github.com/amit70" }
