@@ -50,7 +50,7 @@ A team that routes harder questions to a stronger model gets the weaker model’
 
 ### RAG: vectors that don’t match the recorded model
 
-With a small embedding model published in two revisions ([`amitrajula/ragskew-demo-embedder`](https://huggingface.co/amitrajula/ragskew-demo-embedder)), Chroma’s SentenceTransformer embedding function kept serving the first revision’s model after the configuration asked for the second. The collection said it used revision B; its vectors came from revision A. Top-1 accuracy didn’t change on that corpus, so this is a quality and auditability problem more than a wrong-answer one. LlamaIndex’s `IngestionCache` had the same gap with `HuggingFaceEmbedding` revisions.
+With a small embedding model published in two revisions ([`amitrajula/ragskew-demo-embedder`](https://huggingface.co/amitrajula/ragskew-demo-embedder)), Chroma's SentenceTransformer embedding function kept serving the first revision's model after the configuration asked for the second. The collection said it used revision B; its vectors came from revision A. Searches therefore run against vectors from a model the collection doesn't record. On a small test corpus, the top result for each query was still correct, so this is mainly a quality and auditability problem rather than a wrong-answer one. LlamaIndex's `IngestionCache` had the same gap with `HuggingFaceEmbedding` revisions.
 
 ## Where it showed up
 
